@@ -7,7 +7,7 @@ const express = require('express');
 const { config } = require('./lib/config');
 const { handleAuth } = require('./lib/auth');
 const { syncRun, queueRun, walkinRun } = require('./lib/rules');
-const { loadStore, withWrite } = require('./lib/store');
+const { initStore, withWrite, getStorageMode } = require('./lib/store');
 
 function reqHeaders(req) {
   return {
@@ -154,7 +154,7 @@ app.get('/api/public-config', (_req, res) => {
   sendJson(res, {
     mock: false,
     engine: 'express',
-    storage: 'json',
+    storage: getStorageMode(),
     mysql: false,
     googleClientId: config.googleClientId || '',
   });
@@ -219,9 +219,16 @@ app.use((req, res) => {
   res.status(404).type('text').send('Not found: ' + req.path);
 });
 
-loadStore();
+async function boot() {
+  const store = await initStore();
+  app.listen(config.port, () => {
+    console.log(`KapeTa Express → http://localhost:${config.port}/home`);
+    console.log(`Storage: ${store.mode}`);
+    console.log(`REST: /api/sync /api/sync/auth /api/queue /api/walkin /api/ask /api/suggest`);
+  });
+}
 
-app.listen(config.port, () => {
-  console.log(`KapeTa Express → http://localhost:${config.port}/home`);
-  console.log(`REST: /api/sync /api/sync/auth /api/queue /api/walkin /api/ask /api/suggest`);
+boot().catch((e) => {
+  console.error('[boot] failed', e);
+  process.exit(1);
 });

@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const db = require('./db');
 
 const KT_COLS = [
   'orders',
@@ -20,6 +21,8 @@ const STORE_PATH = path.join(__dirname, '..', '..', 'data', 'express-store.json'
 
 let cache = null;
 let shopsBase = null;
+let saveChain = Promise.resolve();
+let storageMode = 'file';
 
 function freshCache() {
   return {
@@ -60,48 +63,39 @@ function forcedHas(d, col) {
   return Object.prototype.hasOwnProperty.call(f, col);
 }
 
-function loadStore() {
-  if (cache && cache.loaded) return cache;
+function applyPayload(payload) {
   cache = freshCache();
-  const file = STORE_PATH;
-  if (fs.existsSync(file)) {
-    try {
-      const raw = fs.readFileSync(file, 'utf8');
-      if (raw.trim()) {
-        const payload = JSON.parse(raw);
-        if (payload && payload.d && typeof payload.d === 'object') {
-          const d = payload.d;
-          cache.d = {
-            rev: Number(d.rev ?? payload.rev ?? 1),
-            colRev:
-              d.colRev && typeof d.colRev === 'object' && !Array.isArray(d.colRev)
-                ? { ...d.colRev }
-                : {},
-            cols: typeof d.cols === 'object' && d.cols ? d.cols : {},
-            secrets: d.secrets && typeof d.secrets === 'object' ? d.secrets : {},
-            tokens: d.tokens && typeof d.tokens === 'object' ? d.tokens : {},
-            sessions: d.sessions && typeof d.sessions === 'object' ? d.sessions : {},
-            forced: [],
-          };
-          for (const col of KT_COLS) {
-            if (!cache.d.cols[col] || typeof cache.d.cols[col] !== 'object') {
-              cache.d.cols[col] = {};
-            }
-            if (cache.d.colRev[col] == null) cache.d.colRev[col] = 1;
-          }
-          cache.rev = Number(payload.rev ?? cache.d.rev ?? 1);
-          cache.epoch = Number(payload.epoch ?? 1);
-          cache.d.rev = cache.rev;
-          const topColRev = payload.colRev;
-          if (topColRev && typeof topColRev === 'object') {
-            for (const col of Object.keys(topColRev)) {
-              cache.d.colRev[col] = Number(topColRev[col]);
-            }
-          }
-        }
-      }
-    } catch (_) {
-      /* keep empty */
+  if (!payload || typeof payload !== 'object' || !payload.d || typeof payload.d !== 'object') {
+    cache.loaded = true;
+    cache.checkedAt = Date.now();
+    return cache;
+  }
+  const d = payload.d;
+  cache.d = {
+    rev: Number(d.rev ?? payload.rev ?? 1),
+    colRev:
+      d.colRev && typeof d.colRev === 'object' && !Array.isArray(d.colRev)
+        ? { ...d.colRev }
+        : {},
+    cols: typeof d.cols === 'object' && d.cols ? d.cols : {},
+    secrets: d.secrets && typeof d.secrets === 'object' ? d.secrets : {},
+    tokens: d.tokens && typeof d.tokens === 'object' ? d.tokens : {},
+    sessions: d.sessions && typeof d.sessions === 'object' ? d.sessions : {},
+    forced: [],
+  };
+  for (const col of KT_COLS) {
+    if (!cache.d.cols[col] || typeof cache.d.cols[col] !== 'object') {
+      cache.d.cols[col] = {};
+    }
+    if (cache.d.colRev[col] == null) cache.d.colRev[col] = 1;
+  }
+  cache.rev = Number(payload.rev ?? cache.d.rev ?? 1);
+  cache.epoch = Number(payload.epoch ?? 1);
+  cache.d.rev = cache.rev;
+  const topColRev = payload.colRev;
+  if (topColRev && typeof topColRev === 'object') {
+    for (const col of Object.keys(topColRev)) {
+      cache.d.colRev[col] = Number(topColRev[col]);
     }
   }
   cache.loaded = true;
@@ -109,12 +103,9 @@ function loadStore() {
   return cache;
 }
 
-function saveStore() {
+function buildPayload() {
   const c = loadStore();
-  if (!c.loaded) return;
-  const dir = path.dirname(STORE_PATH);
-  if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
-  const payload = {
+  return {
     rev: Number(c.rev ?? 1),
     epoch: Number(c.epoch ?? 1),
     colRev: { ...c.d.colRev },
@@ -128,10 +119,91 @@ function saveStore() {
     },
     savedAt: Date.now(),
   };
-  const json = JSON.stringify(payload);
-  const tmp = STORE_PATH + '.tmp';
-  fs.writeFileSync(tmp, json, 'utf8');
-  fs.renameSync(tmp, STORE_PATH);
+}
+
+function loadStoreFromFile() {
+  cache = freshCache();
+  const file = STORE_PATH;
+  if (fs.existsSync(file)) {
+    try {
+      const raw = fs.readFileSync(file, 'utf8');
+      if (raw.trim()) {
+        applyPayload(JSON.parse(raw));
+        return cache;
+      }
+    } catch (_) {
+      /* keep empty */
+    }
+  }
+  cache.loaded = true;
+  cache.checkedAt = Date.now();
+  return cache;
+}
+
+function loadStore() {
+  if (cache && cache.loaded) return cache;
+  return loadStoreFromFile();
+}
+
+function saveStoreToFile(payload) {
+  try {
+    const dir = path.dirname(STORE_PATH);
+    if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+    const json = JSON.stringify(payload);
+    const tmp = STORE_PATH + '.tmp';
+    fs.writeFileSync(tmp, json, 'utf8');
+    fs.renameSync(tmp, STORE_PATH);
+  } catch (e) {
+    console.warn('[store] file save skipped:', e.message || e);
+  }
+}
+
+function saveStore() {
+  const c = loadStore();
+  if (!c.loaded) return;
+  const payload = buildPayload();
+  if (storageMode === 'neon' || db.usingDb()) {
+    saveChain = saveChain
+      .then(() => db.savePayload(payload))
+      .catch((e) => console.error('[store] neon save failed:', e.message || e));
+  }
+  if (storageMode === 'file' || storageMode === 'neon') {
+    saveStoreToFile(payload);
+  }
+}
+
+/**
+ * Boot: prefer Neon when DATABASE_URL is set; else JSON file.
+ */
+async function initStore() {
+  if (db.usingDb()) {
+    try {
+      await db.ensureSchema();
+      const payload = await db.loadPayload();
+      if (payload && typeof payload === 'object' && payload.d) {
+        applyPayload(payload);
+      } else {
+        loadStoreFromFile();
+        const seed = buildPayload();
+        await db.savePayload(seed);
+      }
+      storageMode = 'neon';
+      console.log('[store] Neon Postgres ready');
+      return { mode: 'neon' };
+    } catch (e) {
+      console.error('[store] Neon init failed, falling back to file:', e.message || e);
+      loadStoreFromFile();
+      storageMode = 'file';
+      return { mode: 'file', error: String(e.message || e) };
+    }
+  }
+  loadStoreFromFile();
+  storageMode = 'file';
+  return { mode: 'file' };
+}
+
+function getStorageMode() {
+  return storageMode;
 }
 
 function bumpRevisionAfterWrite(c) {
@@ -272,6 +344,8 @@ module.exports = {
   emptyDb,
   loadStore,
   saveStore,
+  initStore,
+  getStorageMode,
   withWrite,
   withRead,
   getDb,

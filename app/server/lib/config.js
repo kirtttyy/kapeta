@@ -38,6 +38,8 @@ const config = {
   port: Number(env('PORT', '8080')) || 8080,
   adminUser: env('ADMIN_USER', 'ADMIN').toUpperCase(),
   adminPass: env('ADMIN_PASS', ''),
+  /** Neon / Postgres connection string. Empty = JSON file store only. */
+  databaseUrl: env('DATABASE_URL', ''),
   /** Google Identity Services client ID (OAuth Web client). Empty = Google buttons disabled. */
   googleClientId: env('GOOGLE_CLIENT_ID', ''),
   uploadDir: env('UPLOAD_DIR', '') || path.join(ROOT, 'public', 'uploads'),
