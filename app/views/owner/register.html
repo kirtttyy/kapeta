@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D2114" />
+  <title>Register · Partner</title>
+  <link rel="icon" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/customer.css" />
+  <link rel="stylesheet" href="/css/owner.css" />
+  <link rel="stylesheet" href="/css/partner.css" />
+  <script>
+    (function(){try{
+      var EPOCH='kapeta-data-epoch-v2-empty';
+      if(localStorage.getItem('kapeta-data-epoch')!==EPOCH){
+        var kill=[];
+        for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('kapeta-')===0)kill.push(k)}
+        kill.forEach(function(k){localStorage.removeItem(k)});
+        try{sessionStorage.clear()}catch(e){}
+        localStorage.setItem('kapeta-data-epoch',EPOCH);
+      }
+      var d=document.documentElement,o=sessionStorage.getItem('kapeta-theme'),h=new Date().getHours(),n=o?o==='night':(h>=18||h<6);d.classList.add('kt-c','kt-p',n?'kt-night':'kt-day');d.style.colorScheme=n?'dark':'light'
+    }catch(e){}})()
+  </script>
+</head>
+<body>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+      <div class="app-shell">
+        <main class="page-welcome" style="align-content:start;padding-top:1.5rem;padding-bottom:2.5rem">
+          <div class="brand-row" style="justify-content:center;margin-bottom:1rem">
+            <div class="brand-mark" id="brandMark">
+            </div>
+            <div class="brand-name">
+              Partner
+            </div>
+          </div>
+          <div class="welcome-card">
+            <h1>
+              Register
+            </h1>
+            <p class="lead" id="stepLead">
+              Step 1 of 3 — About you
+            </p>
+            <div class="reg-steps" aria-hidden="true">
+              <div class="reg-step-dot on" data-dot="1">
+              </div>
+              <div class="reg-step-dot" data-dot="2">
+              </div>
+              <div class="reg-step-dot" data-dot="3">
+              </div>
+            </div>
+            <form id="registerForm" class="field">
+              
+              <div class="reg-slide on" data-slide="1">
+                <label for="lastName">
+                  Last name
+                </label>
+                <input class="input" id="lastName" placeholder="Type your last name" required maxlength="40" autocomplete="family-name" />
+                <label for="firstName" style="display:block;margin-top:.75rem">
+                  First name
+                </label>
+                <input class="input" id="firstName" placeholder="Type your first name" required maxlength="40" autocomplete="given-name" />
+                <label for="mi" style="display:block;margin-top:.75rem">
+                  MI 
+                  <span class="muted text-sm">
+                    (optional)
+                  </span>
+                </label>
+                <input class="input" id="mi" placeholder="M." maxlength="2" style="text-transform:uppercase;max-width:5.5rem" autocomplete="additional-name" />
+                <label for="phone" style="display:block;margin-top:.75rem">
+                  Contact number
+                </label>
+                <input class="input" id="phone" type="tel" placeholder="09XX XXX XXXX" required maxlength="20" autocomplete="tel" />
+                <label class="reg-check">
+                  <input type="checkbox" id="ownShop" />
+                   
+                  <span>
+                    I own this shop / I’m authorized to manage it
+                  </span>
+                   
+                </label>
+                <label class="reg-check">
+                  <input type="checkbox" id="agreeTerms" disabled />
+                   
+                  <span>
+                     I agree to the 
+                    <a href="#" id="openTerms">
+                      Terms &amp; Privacy
+                    </a>
+                     
+                  </span>
+                   
+                </label>
+                <p class="muted text-sm" style="margin:.35rem 0 0">
+                  Open Terms &amp; Privacy, scroll to the end, then Agree.
+                </p>
+                <div class="reg-nav">
+                  <button type="button" class="btn btn-primary btn-block-solo" id="toStep2">
+                    Next
+                  </button>
+                </div>
+              </div>
+              
+              <div class="reg-slide" data-slide="2">
+                <label>
+                  Café logo 
+                  <span class="muted text-sm">
+                    (optional)
+                  </span>
+                </label>
+                <div class="logo-picker" style="margin-bottom:.85rem">
+                  <span id="logoPreview">
+                  </span>
+                  <div>
+                    <input type="file" id="logoFile" accept="image/*" hidden />
+                    <button type="button" class="btn btn-ghost btn-sm" id="logoBtn">
+                      Upload logo
+                    </button>
+                    <p class="muted text-sm" style="margin:.4rem 0 0">
+                      This becomes your profile picture and shows to customers.
+                    </p>
+                  </div>
+                </div>
+                <label for="shopName">
+                  Shop name
+                </label>
+                <input class="input" id="shopName" placeholder="Type your cafe name" maxlength="60" autocomplete="organization" />
+                <label for="area" style="display:block;margin-top:.75rem">
+                  Area
+                </label>
+                <input class="input" id="area" placeholder="Type your barangay or district" maxlength="40" />
+                <label for="address" style="display:block;margin-top:.75rem">
+                  Address
+                </label>
+                <input class="input" id="address" placeholder="Type street, building, or landmark" maxlength="120" autocomplete="street-address" />
+                <label style="display:block;margin-top:.75rem">
+                  Pin on map
+                </label>
+                <p class="pin-map-hint" id="pinHint">
+                  Finding your location… Allow location so the map opens where you are.
+                </p>
+                <div class="pin-map-wrap">
+                  <div class="pin-map" id="pinMap">
+                  </div>
+                </div>
+                <button type="button" class="btn btn-soft btn-block mt-2" id="useMyLocation">
+                  Use my location
+                </button>
+                <input type="hidden" id="lat" />
+                <input type="hidden" id="lng" />
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:.65rem;margin-top:.75rem">
+                  <div>
+                    <label for="openTime">
+                      Opens
+                    </label>
+                    <input class="input" id="openTime" type="time" value="07:00" />
+                  </div>
+                  <div>
+                    <label for="closeTime">
+                      Closes
+                    </label>
+                    <input class="input" id="closeTime" type="time" value="21:00" />
+                  </div>
+                </div>
+                <div class="reg-nav">
+                  <button type="button" class="back-btn" id="back1">
+                    <span id="back1Icon">
+                    </span>
+                    <span>
+                      Back
+                    </span>
+                  </button>
+                  <button type="button" class="btn btn-primary" id="toStep3">
+                    Next
+                  </button>
+                </div>
+              </div>
+              
+              <div class="reg-slide" data-slide="3">
+                <label for="storeId">
+                  Store ID
+                </label>
+                <input class="input" id="storeId" placeholder="Create a login ID (min. 3)" maxlength="24" minlength="3" style="text-transform:uppercase" autocomplete="username" />
+                <label for="password" style="display:block;margin-top:.75rem">
+                  Password
+                </label>
+                <input class="input" id="password" type="password" placeholder="Create a password (min. 4)" minlength="4" autocomplete="new-password" />
+                <label for="password2" style="display:block;margin-top:.75rem">
+                  Confirm password
+                </label>
+                <input class="input" id="password2" type="password" placeholder="Type the same password again" minlength="4" autocomplete="new-password" />
+                <div class="note-box mt-3" style="text-align:left">
+                  <p class="muted text-sm" style="margin:0">
+                    After you submit, you will 
+                    <strong>
+                      wait for admin approval
+                    </strong>
+                    . You cannot open the dashboard until approved.
+                  </p>
+                </div>
+                <div class="reg-nav">
+                  <button type="button" class="back-btn" id="back2">
+                    <span id="back2Icon">
+                    </span>
+                    <span>
+                      Back
+                    </span>
+                  </button>
+                  <button class="btn btn-primary" type="submit">
+                    Submit for approval
+                  </button>
+                </div>
+              </div>
+            </form>
+            <p class="muted text-sm mt-3" style="margin-bottom:0;text-align:center">
+              Already have an account? 
+              <a href="/owner/login" style="color:var(--primary);font-weight:700">
+                Log in
+              </a>
+            </p>
+          </div>
+        </main>
+      </div>
+      <div class="backdrop" id="termsBackdrop">
+      </div>
+      <div class="dialog terms-modal" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+        <div class="terms-modal-head">
+          <h2 id="termsTitle">
+            Terms &amp; Privacy
+          </h2>
+          <p class="muted text-sm" style="margin:.35rem 0 0">
+            Please read to the end before agreeing.
+          </p>
+        </div>
+        <div class="terms-modal-body" id="termsBody">
+          <h3>
+            1. Terms of use
+          </h3>
+          <p>
+            Partner is for coffee shops that want to receive pickup orders from customers. By registering, you ask to join as a shop partner and agree to use the tools honestly.
+          </p>
+          <ul>
+            <li>
+              You confirm you own the shop or are allowed to manage it.
+            </li>
+            <li>
+              Shop name, address, hours, menu, and prices you publish should be accurate.
+            </li>
+            <li>
+              Orders move from Placed → Preparing → Ready → Completed. A customer can cancel until you confirm their payment.
+            </li>
+            <li>
+              New shops stay hidden from customers until an admin approves your registration.
+            </li>
+            <li>
+              Do not misuse Scan, Sales, or customer order details.
+            </li>
+            <li>
+              This demo keeps data on this device/browser (local storage). It is not a live multi-device production system yet.
+            </li>
+            <li>
+              We may reject or revoke partner access if information is false or the shop is misused.
+            </li>
+          </ul>
+          <p>
+            You can update shop profile, menu, and open/closed status after approval. Keep your Store ID and password private.
+          </p>
+          <h3>
+            2. Privacy
+          </h3>
+          <p>
+            We collect only what is needed to register and run your shop on Partner.
+          </p>
+          <ul>
+            <li>
+              <strong>
+                Owner info:
+              </strong>
+               last name, first name, middle initial, and contact number — so admin can review and reach you.
+            </li>
+            <li>
+              <strong>
+                Shop info:
+              </strong>
+               name, area, address, map pin, and hours — so customers can find you after approval.
+            </li>
+            <li>
+              <strong>
+                Account:
+              </strong>
+               Store ID and password (stored for this demo login).
+            </li>
+            <li>
+              <strong>
+                Orders:
+              </strong>
+               customer name, items, and pickup codes needed to prepare and complete orders.
+            </li>
+          </ul>
+          <p>
+            We do not sell your data. In this demo build, information stays in local browser storage on the device you use. Clear site data removes it.
+          </p>
+          <p>
+            Map pin uses the location you choose (and optional device location only to center the map). Customers see your shop pin after you are approved and open.
+          </p>
+          <p>
+            If you want your registration removed while pending, contact admin. After approval, keep phone and shop details up to date in Shop settings.
+          </p>
+          <p>
+            <strong>
+              End of Terms &amp; Privacy.
+            </strong>
+             You may Agree below.
+          </p>
+        </div>
+        <div class="terms-modal-foot">
+          <p class="terms-scroll-note" id="termsScrollNote">
+            Scroll to the end to enable Agree
+          </p>
+          <button type="button" class="btn btn-primary btn-block" id="termsAgreeBtn" disabled>
+            Agree
+          </button>
+          <button type="button" class="btn btn-ghost btn-block" id="termsCloseBtn">
+            Close
+          </button>
+        </div>
+      </div>
+      <div class="snackbar-wrap">
+      </div>
+<script src="/js/kapeta/vendor.js" defer></script>
+<script src="/js/kapeta/kapeta.bundle.js" defer></script>
+<script src="/js/kapeta/models/StorageModel.js" defer></script>
+<script src="/js/kapeta/models/ShopModel.js" defer></script>
+<script src="/js/kapeta/views/DomView.js" defer></script>
+<script src="/js/kapeta/mvc.js" defer></script>
+<script src="/js/kapeta/owner-chrome.js" defer></script>
+<script src="/js/kapeta/controllers/owner-register.js" defer></script>
+</body>
+</html>

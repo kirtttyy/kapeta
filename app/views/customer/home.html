@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D2114" />
+  <title>Discover · KapeTa</title>
+  <link rel="icon" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/customer.css" />
+  <script>
+    (function(){try{
+      var EPOCH='kapeta-data-epoch-v2-empty';
+      if(localStorage.getItem('kapeta-data-epoch')!==EPOCH){
+        var kill=[];
+        for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('kapeta-')===0)kill.push(k)}
+        kill.forEach(function(k){localStorage.removeItem(k)});
+        try{sessionStorage.clear()}catch(e){}
+        localStorage.setItem('kapeta-data-epoch',EPOCH);
+      }
+      var d=document.documentElement,o=sessionStorage.getItem('kapeta-theme'),h=new Date().getHours(),n=o?o==='night':(h>=18||h<6);d.classList.add('kt-c',n?'kt-night':'kt-day');d.style.colorScheme=n?'dark':'light';if(location.pathname==='/shop'&&/[?&]preview=1/.test(location.search))d.classList.add('kt-preview');if(sessionStorage.getItem('kapeta-splash-seen')==='1')d.classList.add('kt-splash-seen')
+    }catch(e){}})()
+  </script>
+</head>
+<body data-nav="home">
+<div class="k-splash" id="ktSplash" aria-hidden="true" role="presentation">
+  <div class="k-splash-inner">
+    <span class="k-splash-logo"><video class="k-logo" src="/animated-logo.webm" poster="/logo-kt.png" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></span>
+    <div class="k-splash-brand">KapeTa</div>
+    <p class="k-splash-tag">Discover local · Sip together</p>
+    <div class="k-splash-bar"><span></span></div>
+  </div>
+</div>
+<header class="k-topnav" id="topnav">
+  <div class="k-topnav-inner">
+    <a class="k-brand" href="/home" aria-label="KapeTa home">
+      <span class="k-brand-mark"><video class="k-logo" src="/animated-logo.webm" poster="/logo-kt.png" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></span>
+      KapeTa
+    </a>
+    <nav class="k-topnav-links" aria-label="Primary">
+      <a class="active" href="/home">Discover</a>
+      <a class="" href="/search">Live Map</a>
+      <a class="" href="/cafes">Cafés</a>
+      <a class="" href="/about">About</a>
+    </nav>
+    <div class="k-topnav-end">
+      <button type="button" class="k-icon-btn" id="themeToggle" aria-label="Toggle theme" title="Theme">
+        <span class="k-i" data-theme-icon></span>
+      </button>
+      <a class="k-bag-btn" href="/cart" aria-label="Pickup bag">
+        <span class="k-i" data-icon="bag"></span>
+        <b class="k-badge" data-k-bag-count="" hidden></b>
+      </a>
+      <a class="k-tickets-btn" href="/orders" aria-label="My orders">
+        <span class="k-i" data-icon="ticket"></span>
+        <span class="k-tickets-label">My Orders</span>
+        <b class="k-badge" data-k-ticket-count="" hidden></b>
+      </a>
+      <a class="k-login-btn" id="navLogin" href="/login">Log in</a>
+      <a class="k-me" id="navMe" href="/profile" aria-label="Your profile" title="Your profile" hidden>
+        <span class="k-me-name">You</span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="app-shell">
+  <main class="k-page">
+    <section class="k-hero">
+      <div class="k-hero-copy">
+        <div class="k-greet"><span id="greetAva"></span><p class="k-eyebrow" id="greeting">Welcome, Customer</p></div>
+        <h1>Find your café. <em>Skip the line.</em></h1>
+        <p class="k-lead">Order ahead, pay, and pick up without the wait. Browse freely, log in when you order.</p>
+        <div class="k-hero-cta">
+          <a class="btn btn-primary" href="#cafes">Browse cafés</a>
+        </div>
+      </div>
+      <div class="k-hero-side">
+        <div class="k-wx" id="wxCard" hidden></div>
+        <div class="k-hs" id="heroStats"></div>
+      </div>
+    </section>
+
+    <section class="k-suggest" id="suggest" hidden aria-label="Suggestion for right now"></section>
+
+    <div class="k-search">
+      <a class="k-search-field" href="/search">
+        <span class="k-i" data-icon="search" aria-hidden="true"></span>
+        <span>Search café, area, or drink…</span>
+      </a>
+      <a class="k-ask-btn" id="askBtn" href="/ask">
+        <span class="k-i" data-icon="spark" aria-hidden="true"></span>
+        Ask AI
+      </a>
+    </div>
+
+    <section id="cafes" class="k-section">
+      <div class="k-section-head">
+        <div>
+          <h2 id="listTitle">Cafés near you</h2>
+          <p class="k-section-sub" id="listSub">Finding what’s open…</p>
+        </div>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="k-grid" id="list"></div>
+    </section>
+  </main>
+  <footer class="k-footer">
+  <div class="k-footer-inner">
+    <div class="k-footer-brand">
+      <a class="k-brand" href="/home" aria-label="KapeTa home">
+        <span class="k-brand-mark"><video class="k-logo" src="/animated-logo.webm" poster="/logo-kt.png" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></span>
+        KapeTa
+      </a>
+      <p>Find local cafés near you. Order ahead, pay, and pick up without the wait.</p>
+      <p class="k-footer-place"><span class="k-i" data-icon="pin"></span> Mati City, Davao Oriental, Philippines</p>
+      <p class="k-footer-founder"><strong>Christian Kirt Basog</strong><span>Founder of KapeTa</span></p>
+    </div>
+    <nav class="k-footer-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <a href="/home">Discover</a>
+      <a href="/search">Live Map</a>
+      <a href="/cafes">Cafés</a>
+      <a href="/about">About</a>
+    </nav>
+    <nav class="k-footer-col" aria-label="Your orders">
+      <h3>Your orders</h3>
+      <a href="/cart">Pickup Bag</a>
+      <a href="/orders">My Orders</a>
+    </nav>
+    <div class="k-footer-col k-footer-steps">
+      <h3>How it works</h3>
+      <ol>
+        <li><b>1</b><span>Pick a café that is open</span></li>
+        <li><b>2</b><span>Order ahead and pay</span></li>
+        <li><b>3</b><span>Say your name and grab your cup</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="k-footer-bottom">
+    <div class="k-footer-inner">
+      <span>© 2026 KapeTa · Founded by Christian Kirt Basog · Mati City, Davao Oriental</span>
+      <span id="footerAuthHint">Browse without an account · Log in to order</span>
+    </div>
+  </div>
+</footer>
+
+  
+
+  <div id="nav"></div>
+</div>
+
+<div class="backdrop" id="backdrop"></div>
+<div class="dialog" id="closedDialog" role="dialog" aria-modal="true" aria-labelledby="closedTitle">
+  <h2 id="closedTitle">This café is closed</h2>
+  <div id="closedText"></div>
+  <button class="btn btn-ghost btn-block" id="closeDialogBtn" type="button">Close</button>
+</div>
+<div class="snackbar-wrap"></div>
+<script src="/js/kapeta/vendor.js" defer></script>
+<script src="/js/kapeta/kapeta.bundle.js" defer></script>
+<script src="/js/kapeta/models/StorageModel.js" defer></script>
+<script src="/js/kapeta/models/ShopModel.js" defer></script>
+<script src="/js/kapeta/views/DomView.js" defer></script>
+<script src="/js/kapeta/mvc.js" defer></script>
+<script src="/js/kapeta/chrome.js" defer></script>
+<script src="/js/kapeta/controllers/home.js" defer></script>
+</body>
+</html>

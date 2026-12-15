@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D2114" />
+  <title>Settings · Partner</title>
+  <link rel="icon" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/customer.css" />
+  <link rel="stylesheet" href="/css/owner.css" />
+  <link rel="stylesheet" href="/css/partner.css" />
+  <script>
+    (function(){try{
+      var EPOCH='kapeta-data-epoch-v2-empty';
+      if(localStorage.getItem('kapeta-data-epoch')!==EPOCH){
+        var kill=[];
+        for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('kapeta-')===0)kill.push(k)}
+        kill.forEach(function(k){localStorage.removeItem(k)});
+        try{sessionStorage.clear()}catch(e){}
+        localStorage.setItem('kapeta-data-epoch',EPOCH);
+      }
+      var d=document.documentElement,o=sessionStorage.getItem('kapeta-theme'),h=new Date().getHours(),n=o?o==='night':(h>=18||h<6);d.classList.add('kt-c','kt-p',n?'kt-night':'kt-day');d.style.colorScheme=n?'dark':'light'
+    }catch(e){}})()
+  </script>
+</head>
+<body>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+      <div id="app">
+      </div>
+      <div class="backdrop" id="confirmBackdrop">
+      </div>
+      <div class="dialog confirm-dialog" id="confirmDialog">
+        <h2>
+          Save changes?
+        </h2>
+        <p class="muted text-sm" style="margin:0">
+          Keep your edits, or discard them.
+        </p>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" id="confirmDiscard">
+            Don’t save
+          </button>
+          <button type="button" class="btn btn-primary" id="confirmSave">
+            Save
+          </button>
+        </div>
+      </div>
+      <div class="backdrop" id="cropBackdrop">
+      </div>
+      <div class="dialog crop-modal" id="cropModal">
+        <div class="crop-modal-head">
+          <h2>
+            Crop photo
+          </h2>
+          <p class="muted text-sm" style="margin:.3rem 0 0">
+            Drag to move · use slider to zoom
+          </p>
+        </div>
+        <div class="crop-stage" id="cropStage">
+          <img id="cropImg" alt="" />
+          <div class="crop-frame">
+          </div>
+        </div>
+        <div class="crop-controls">
+          <label for="cropZoom">
+            Zoom
+          </label>
+          <input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" />
+        </div>
+        <div class="crop-actions">
+          <button type="button" class="btn btn-ghost" id="cropCancel">
+            Cancel
+          </button>
+          <button type="button" class="btn btn-primary" id="cropApply">
+            Use photo
+          </button>
+        </div>
+      </div>
+<script src="/js/kapeta/vendor.js" defer></script>
+<script src="/js/kapeta/kapeta.bundle.js" defer></script>
+<script src="/js/kapeta/models/StorageModel.js" defer></script>
+<script src="/js/kapeta/models/ShopModel.js" defer></script>
+<script src="/js/kapeta/views/DomView.js" defer></script>
+<script src="/js/kapeta/mvc.js" defer></script>
+<script src="/js/kapeta/owner-chrome.js" defer></script>
+<script src="/js/kapeta/controllers/owner-shop.js" defer></script>
+</body>
+</html>

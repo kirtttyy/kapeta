@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="No photo yet">
+  <rect width="600" height="600" fill="#ead9c3"/>
+  <!-- Same cup icon the app uses everywhere, centred and large enough to stay visible when the photo box crops the square -->
+  <g transform="translate(120 120) scale(15)" fill="none" stroke="#8a5a36" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+    <path d="M6 2v2"/>
+    <path d="M10 2v2"/>
+    <path d="M14 2v2"/>
+  </g>
+</svg>

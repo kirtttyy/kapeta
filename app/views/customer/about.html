@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#3D2114" />
+  <title>About · KapeTa</title>
+  <link rel="icon" href="/icon.png" />
+  <link rel="apple-touch-icon" href="/apple-icon.png" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/customer.css" />
+  <script>
+    (function(){try{
+      var EPOCH='kapeta-data-epoch-v2-empty';
+      if(localStorage.getItem('kapeta-data-epoch')!==EPOCH){
+        var kill=[];
+        for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('kapeta-')===0)kill.push(k)}
+        kill.forEach(function(k){localStorage.removeItem(k)});
+        try{sessionStorage.clear()}catch(e){}
+        localStorage.setItem('kapeta-data-epoch',EPOCH);
+      }
+      var d=document.documentElement,o=sessionStorage.getItem('kapeta-theme'),h=new Date().getHours(),n=o?o==='night':(h>=18||h<6);d.classList.add('kt-c',n?'kt-night':'kt-day');d.style.colorScheme=n?'dark':'light';if(location.pathname==='/shop'&&/[?&]preview=1/.test(location.search))d.classList.add('kt-preview');if(sessionStorage.getItem('kapeta-splash-seen')==='1')d.classList.add('kt-splash-seen')
+    }catch(e){}})()
+  </script>
+</head>
+<body data-nav="about">
+<div class="k-splash" id="ktSplash" aria-hidden="true" role="presentation">
+  <div class="k-splash-inner">
+    <span class="k-splash-logo"><video class="k-logo" src="/animated-logo.webm" poster="/logo-kt.png" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></span>
+    <div class="k-splash-brand">KapeTa</div>
+    <p class="k-splash-tag">Discover local · Sip together</p>
+    <div class="k-splash-bar"><span></span></div>
+  </div>
+</div>
+<header class="k-topnav" id="topnav">
+  <div class="k-topnav-inner">
+    <a class="k-brand" href="/home" aria-label="KapeTa home">
+      <span class="k-brand-mark"><video class="k-logo" src="/animated-logo.webm" poster="/logo-kt.png" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></span>
+      KapeTa
+    </a>
+    <nav class="k-topnav-links" aria-label="Primary">
+      <a class="" href="/home">Discover</a>
+      <a class="" href="/search">Live Map</a>
+      <a class="" href="/cafes">Cafés</a>
+      <a class="active" href="/about">About</a>
+    </nav>
+    <div class="k-topnav-end">
+      <button type="button" class="k-icon-btn" id="themeToggle" aria-label="Toggle theme" title="Theme">
+        <span class="k-i" data-theme-icon></span>
+      </button>
+      <a class="k-bag-btn" href="/cart" aria-label="Pickup bag">
+        <span class="k-i" data-icon="bag"></span>
+        <b class="k-badge" data-k-bag-count="" hidden></b>
+      </a>
+      <a class="k-tickets-btn" href="/orders" aria-label="My orders">
+        <span class="k-i" data-icon="ticket"></span>
+        <span class="k-tickets-label">My Orders</span>
+        <b class="k-badge" data-k-ticket-count="" hidden></b>
+      </a>
+      <a class="k-login-btn" id="navLogin" href="/login">Log in</a>
+      <a class="k-me" id="navMe" href="/profile" aria-label="Your profile" title="Your profile" hidden>
+        <span class="k-me-name">You</span>
+      </a>
+    </div>
+  </div>
+</header>
+<div class="app-shell">
+  <main class="k-page k-about">
+    <section class="k-about-hero">
+      <p class="k-eyebrow">About KapeTa</p>
+      <h1>
+        Good coffee is close. <em>Finding it should be easy.</em>
+      </h1>
+      <p class="k-lead">
+        KapeTa helps you discover local cafés around you, order ahead, and skip the line. It is free for
+        customers, takes one sign-up, and is built in Mati City for Davao Oriental.
+      </p>
+      <div class="k-hero-cta">
+        <a class="btn btn-primary" href="/home">
+          <span class="k-i" data-icon="cup" aria-hidden="true"></span>
+          Explore cafés
+        </a>
+        <a class="k-text-link" href="/search">
+          Open Live Map
+        </a>
+      </div>
+    </section>
+
+    <div class="k-photo-strip" id="photoStrip" aria-hidden="true"></div>
+
+    <div class="k-stats" id="stats"></div>
+
+    <section class="k-about-block">
+      <div class="k-about-head">
+        <p class="k-eyebrow">The purpose</p>
+        <h2>Why this exists</h2>
+      </div>
+      <div class="k-about-grid">
+        <div class="k-panel k-about-text">
+          <p>
+            Ordering ahead should not be a privilege of big chains. Neighborhood cafés make better coffee than most apps give them
+            credit for, but they lose customers at the worst time: the morning rush, when a queue out the door sends people elsewhere.
+          </p>
+          <p>
+            KapeTa gives small cafés a shared front door. Customers find them on one map, see if they are open and how busy they are,
+            order ahead, and pay as usual. The café gets a simple counter screen to confirm payments, nothing more to learn.
+          </p>
+          <p>Our goal is simple: more people walking into local cafés, and fewer people waiting in line once they do.</p>
+        </div>
+        <div class="k-values">
+          <div class="k-value">
+            <span class="k-value-icon">
+              <span class="k-i" data-icon="pin" aria-hidden="true"></span>
+            </span>
+            <div>
+              <h3>Local first</h3>
+              <p>Only independent and neighborhood cafés, starting with Mati City. The map shows what is near you right now, not who paid for a banner.</p>
+            </div>
+          </div>
+          <div class="k-value">
+            <span class="k-value-icon">
+              <span class="k-i" data-icon="ticket" aria-hidden="true"></span>
+            </span>
+            <div>
+              <h3>Simple by design</h3>
+              <p>Browse freely, sign up once, and order ahead. Pay at the counter, or send an e-wallet screenshot. No app store, no wallet top-up.</p>
+            </div>
+          </div>
+          <div class="k-value">
+            <span class="k-value-icon">
+              <span class="k-i" data-icon="check" aria-hidden="true"></span>
+            </span>
+            <div>
+              <h3>Honest about what is live</h3>
+              <p>Queue counts are a preview until the full backend launches. HUSSHUSS KT, our Ask AI guide, answers from real café menus and hours, and falls back to simple picks when it is offline. Weather, menus, accounts, and orders are real.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="k-about-block">
+      <div class="k-about-head">
+        <p class="k-eyebrow">How it works</p>
+        <h2>Four steps, one cup</h2>
+      </div>
+      <ol class="k-howto">
+        <li class="k-panel">
+          <b>01</b>
+          <h3>Discover</h3>
+          <p>See which cafés are open near you, how busy they are, and what the weather calls for.</p>
+        </li>
+        <li class="k-panel">
+          <b>02</b>
+          <h3>Order ahead</h3>
+          <p>Build your bag and choose how to pay: cash or card at the counter, or an e-wallet. Your name comes from your account.</p>
+        </li>
+        <li class="k-panel">
+          <b>03</b>
+          <h3>Pay</h3>
+          <p>The café confirms your payment before it starts. For e-wallets you send a screenshot. Unpaid orders cancel after 20 minutes, and you can cancel until payment is confirmed.</p>
+        </li>
+        <li class="k-panel">
+          <b>04</b>
+          <h3>Pick up</h3>
+          <p>Say your name or order number at the counter and go. Your orders, reviews, and passport stamps stay on your account.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section class="k-about-block">
+      <div class="k-about-head">
+        <p class="k-eyebrow">About coffee</p>
+        <h2>A short cup of context</h2>
+      </div>
+      <div class="k-coffee">
+        <article class="k-panel">
+          <h3>Coffee in Davao and the Philippines</h3>
+          <p>The Philippines is one of the few places that grows all four commercial coffee varieties, and the Davao Region is at the heart of it: Arabica from the slopes of Mt. Apo, Robusta across Davao’s lowland farms, plus Liberica (Barako) and Excelsa elsewhere in the country. Most of it is still grown by small farmers, many of them in Mindanao.</p>
+        </article>
+        <article class="k-panel">
+          <h3>Why the local café matters</h3>
+          <p>A café is the city’s living room: a place to study, meet, wait out the rain, or take five quiet minutes before work. Independent cafés also buy more local beans and pastries than chains do, so every cup there keeps more money in the neighborhood.</p>
+        </article>
+        <article class="k-panel">
+          <h3>Hot, iced, or in between</h3>
+          <p>Mati is warm and breezy most of the year, which is why iced lattes and cold brew lead the menus here, with hot espresso drinks taking over on rainy evenings and after a Dahican sunrise. HUSSHUSS KT takes the weather and the time into account when it suggests a drink.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="k-about-block">
+      <div class="k-about-head">
+        <p class="k-eyebrow">The maker</p>
+        <h2>Who is behind KapeTa</h2>
+      </div>
+      <div class="k-maker k-panel">
+        <div class="k-maker-badge" aria-hidden="true">
+          <span class="k-i" data-icon="cup"></span>
+        </div>
+        <div class="k-maker-body">
+          <h3>Christian Kirt Basog</h3>
+          <p class="k-maker-role">Founder of KapeTa · Mati City, Davao Oriental</p>
+          <p>I am from Davao Oriental, and KapeTa started with a small, everyday problem here in Mati: finding a good local café nearby, knowing if it is open, and not wasting a lunch break standing in line.</p>
+          <p>Big chains have apps. The small café along Rizal Street or out in Dahican usually has a Facebook page and a long queue on a weekend morning. KapeTa is my way of giving those cafés the same “order ahead” convenience, without asking them to pay for a big system, and without asking you to install anything or sign up.</p>
+          <p>This is a founder-built project and a work in progress, starting with Mati City and the rest of Davao Oriental. If you run a café here and want to be on it, or if something feels off while you use it, I would love to hear from you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="k-about-cta k-panel">
+      <h2>Ready for a cup?</h2>
+      <p>See what is open near you right now.</p>
+      <a class="btn btn-primary" href="/home">
+        Find a café
+      </a>
+    </section>
+  </main>
+  <footer class="k-footer">
+  <div class="k-footer-inner">
+    <div class="k-footer-brand">
+      <a class="k-brand" href="/home" aria-label="KapeTa home">
+        <span class="k-brand-mark"><video class="k-logo" src="/animated-logo.webm" poster="/logo-kt.png" autoplay muted playsinline preload="auto" disablepictureinpicture aria-hidden="true" tabindex="-1"></video></span>
+        KapeTa
+      </a>
+      <p>Find local cafés near you. Order ahead, pay, and pick up without the wait.</p>
+      <p class="k-footer-place"><span class="k-i" data-icon="pin"></span> Mati City, Davao Oriental, Philippines</p>
+      <p class="k-footer-founder"><strong>Christian Kirt Basog</strong><span>Founder of KapeTa</span></p>
+    </div>
+    <nav class="k-footer-col" aria-label="Explore">
+      <h3>Explore</h3>
+      <a href="/home">Discover</a>
+      <a href="/search">Live Map</a>
+      <a href="/cafes">Cafés</a>
+      <a href="/about">About</a>
+    </nav>
+    <nav class="k-footer-col" aria-label="Your orders">
+      <h3>Your orders</h3>
+      <a href="/cart">Pickup Bag</a>
+      <a href="/orders">My Orders</a>
+    </nav>
+    <div class="k-footer-col k-footer-steps">
+      <h3>How it works</h3>
+      <ol>
+        <li><b>1</b><span>Pick a café that is open</span></li>
+        <li><b>2</b><span>Order ahead and pay</span></li>
+        <li><b>3</b><span>Say your name and grab your cup</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="k-footer-bottom">
+    <div class="k-footer-inner">
+      <span>© 2026 KapeTa · Founded by Christian Kirt Basog · Mati City, Davao Oriental</span>
+      <span id="footerAuthHint">Browse without an account · Log in to order</span>
+    </div>
+  </div>
+</footer>
+
+  
+
+  <div id="nav"></div>
+</div>
+<div class="snackbar-wrap"></div>
+<script src="/js/kapeta/vendor.js" defer></script>
+<script src="/js/kapeta/kapeta.bundle.js" defer></script>
+<script src="/js/kapeta/models/StorageModel.js" defer></script>
+<script src="/js/kapeta/models/ShopModel.js" defer></script>
+<script src="/js/kapeta/views/DomView.js" defer></script>
+<script src="/js/kapeta/mvc.js" defer></script>
+<script src="/js/kapeta/chrome.js" defer></script>
+<script src="/js/kapeta/controllers/about.js" defer></script>
+</body>
+</html>
